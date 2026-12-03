@@ -1,5 +1,5 @@
 import { CqlBinary, CqlExpr, CqlField, CqlQuery } from "./ast";
-import { shouldQuoteFieldValue } from "./utils";
+import { shouldQuoteStringValue } from "./utils";
 
 export const cqlQueryStrFromQueryAst = (query: CqlQuery): string => {
   const { content } = query;
@@ -17,7 +17,7 @@ const strFromExpr = (queryExpr: CqlExpr): string | undefined => {
   const renderedContent = (() => {
     switch (content.type) {
       case "CqlStr":
-        return shouldQuoteFieldValue(content.searchExpr)
+        return shouldQuoteStringValue(content.searchExpr)
           ? `"${content.searchExpr}"`
           : content.searchExpr;
       case "CqlGroup":
@@ -44,11 +44,11 @@ const strFromBinary = (queryBinary: CqlBinary): string => {
 
 const strFromField = (field: CqlField): string => {
   const keyLiteral = field.key.literal ?? "";
-  const normalisedKey = shouldQuoteFieldValue(keyLiteral)
+  const normalisedKey = shouldQuoteStringValue(keyLiteral)
     ? `"${keyLiteral}"`
     : keyLiteral;
   const valueLiteral = field.value?.literal ?? "";
-  const normalisedValue = shouldQuoteFieldValue(valueLiteral)
+  const normalisedValue = shouldQuoteStringValue(valueLiteral)
     ? `"${valueLiteral}"`
     : valueLiteral;
 

@@ -12,7 +12,7 @@ export const unescapeQuotes = (str: string) =>
 
 export const escapeQuotes = (str: string) => str.replaceAll(`"`, `\\"`);
 
-export const shouldQuoteFieldValue = (literal: string) =>
+export const shouldQuoteStringValue = (literal: string) =>
   hasWhitespace(literal) || hasReservedChar(literal);
 
 export function* getPermutations<T>(
