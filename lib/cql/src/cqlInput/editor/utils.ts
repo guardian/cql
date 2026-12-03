@@ -33,7 +33,7 @@ import { CqlResult, createParser } from "../../lang/Cql";
 import { skipSuggestion } from "./commands";
 import {
   escapeQuotes,
-  shouldQuoteFieldValue,
+  shouldQuoteStringValue as shouldQuoteStringValue,
   unescapeQuotes,
 } from "../../lang/utils";
 
@@ -207,7 +207,7 @@ export const createProseMirrorTokenToDocumentMap = (
             getFieldKeyRange(
               from,
               to,
-              shouldQuoteFieldValue(literal ?? ""),
+              shouldQuoteStringValue(literal ?? ""),
               !isFollowedByFieldValueToken,
             ),
           );
@@ -217,7 +217,7 @@ export const createProseMirrorTokenToDocumentMap = (
             ...getFieldValueRanges(
               from,
               to,
-              shouldQuoteFieldValue(literal ?? ""),
+              shouldQuoteStringValue(literal ?? ""),
             ),
           );
         }
@@ -450,7 +450,7 @@ export const docToCqlStr = (doc: Node): string => {
           str.trim() === "" || str.endsWith(" ") ? "" : " ";
         const polarity = parent?.attrs[POLARITY];
 
-        const maybeQuoteMark = shouldQuoteFieldValue(value) ? '"' : "";
+        const maybeQuoteMark = shouldQuoteStringValue(value) ? '"' : "";
         // Anticipate a chipValue here, adding the colon – if we do not, and a
         // chipValue is not present, we throw the mappings off.
         str += `${leadingWhitespace}${polarity}${maybeQuoteMark}${escapeQuotes(value)}${maybeQuoteMark}:`;
@@ -464,7 +464,7 @@ export const docToCqlStr = (doc: Node): string => {
           return;
         }
 
-        const maybeQuoteMark = shouldQuoteFieldValue(value) ? '"' : "";
+        const maybeQuoteMark = shouldQuoteStringValue(value) ? '"' : "";
 
         str += `${maybeQuoteMark}${escapeQuotes(value)}${maybeQuoteMark} `;
 
