@@ -359,6 +359,12 @@ export const createCqlInput = (
             background-color: #334fa3;
           }
 
+          /* When the entire chip is selected, it will be highlighted by a */
+          /* selection color, so turn off the styling for text highlights */
+          .ProseMirror-focused .${CLASS_CHIP_SELECTED}::selection {
+            background-color: transparent;
+          }
+
           .Cql__ChipWrapperDeleteHandle, .Cql__ChipWrapperPolarityHandle {
             display: inline-flex;
             align-items: center;
