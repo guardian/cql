@@ -384,7 +384,7 @@ export const createCqlInput = (
           .Cql__Button {
             background-color: transparent;
             border: 1px solid #aaa;
-            color: #eee;
+            color: ${baseColor.text};
             border-radius: 3px;
             font-size: 1em;
             padding: 2px 9px;
