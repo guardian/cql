@@ -411,6 +411,7 @@ export const createCqlInput = (
 
           .Cql__TypeaheadPopover {
             display: flex;
+            flex-direction: column;
             width: 100%;
             height: 100%;
             max-height: min(80vh, 400px);
@@ -420,6 +421,19 @@ export const createCqlInput = (
             background-color: ${typeahead.color.background};
             border: 1px solid grey;
             overflow: hidden;
+          }
+
+          .Cql__TypeaheadPopoverContentWrapper {
+            flex-grow: 0;
+            min-height: 0;
+            overflow: scroll;
+          }
+
+          .Cql__TypeaheadPopoverContentDescription {
+            padding: ${typeahead.valueDescription.layout.padding};
+            color: ${typeahead.valueDescription.color.text};
+            background-color: ${typeahead.valueDescription.color.background};
+            font-size: 0.8em;
           }
 
           .Cql__TextSuggestionContainer {

@@ -823,61 +823,63 @@ export class CapiTypeaheadProvider {
   };
 
   public typeaheadFields = [
-    new TypeaheadField(
-      "tag",
-      "Tag",
-      "Search by content tags, e.g. sport/football",
-      this.getTags,
-    ),
-    new TypeaheadField(
-      "section",
-      "Section",
-      "Search by content sections, e.g. section/news",
-      this.getSections,
-    ),
-    new TypeaheadField(
-      "from-date",
-      "From date",
-      "The date to search from",
-      undefined,
-      "DATE",
-    ),
-    new TypeaheadField(
-      "to-date",
-      "To date",
-      "The date to search to",
-      undefined,
-      "DATE",
-    ),
-    new TypeaheadField(
-      "format",
-      "Format",
-      "The format to return the results in",
-      [
+    new TypeaheadField({
+      id: "tag",
+      name: "Tag",
+      keyDescription: "Search by content tags, e.g. sport/football",
+      valueDescription: "Separate values with ',' to AND, '|' to OR, and prefix with '-' to NOT",
+      resolver: this.getTags,
+    }),
+    new TypeaheadField({
+      id: "section",
+      name: "Section",
+      keyDescription: "Search by content sections, e.g. section/news",
+      resolver: this.getSections,
+    }),
+    new TypeaheadField({
+      id: "from-date",
+      name: "From date",
+      keyDescription: "The date to search from",
+      suggestionType: "DATE",
+    }),
+    new TypeaheadField({
+      id: "to-date",
+      name: "To date",
+      keyDescription: "The date to search to",
+      suggestionType: "DATE",
+    }),
+    new TypeaheadField({
+      id: "format",
+      name: "Format",
+      keyDescription: "The format to return the results in",
+      resolver: [
         new TextSuggestionOption("JSON", "json", "JSON format"),
         new TextSuggestionOption("XML", "xml", "XML format"),
       ],
-    ),
-    new TypeaheadField(
-      "query-fields",
-      "Query fields",
-      "Specify in which indexed fields query terms should be searched on, e.g. 'body', 'body, thumbnail'",
-    ),
-    new TypeaheadField(
-      "reference",
-      "Reference",
-      "Return only content with those references, e.g. 'isbn/9780718178949'",
-    ),
-    new TypeaheadField(
-      "reference-type",
-      "Reference type",
-      "Return only content with references of those types, e.g. 'isbn'",
-    ),
-    new TypeaheadField(
-      "rights",
-      "Rights",
-      "Return only content with those rights",
-      [
+    }),
+    new TypeaheadField({
+      id: "query-fields",
+      name: "Query fields",
+      keyDescription:
+        "Specify in which indexed fields query terms should be searched on, e.g. 'body', 'body, thumbnail'",
+    }),
+    new TypeaheadField({
+      id: "reference",
+      name: "Reference",
+      keyDescription:
+        "Return only content with those references, e.g. 'isbn/9780718178949'",
+    }),
+    new TypeaheadField({
+      id: "reference-type",
+      name: "Reference type",
+      keyDescription:
+        "Return only content with references of those types, e.g. 'isbn'",
+    }),
+    new TypeaheadField({
+      id: "rights",
+      name: "Rights",
+      keyDescription: "Return only content with those rights",
+      resolver: [
         new TextSuggestionOption(
           "Syndicatable",
           "syndicatable",
@@ -889,17 +891,19 @@ export class CapiTypeaheadProvider {
           "Content that is available to developer-tier keys",
         ),
       ],
-    ),
-    new TypeaheadField(
-      "ids",
-      "IDs",
-      "Return only content with those IDs, e.g. technology/2014/feb/17/flappy-bird-clones-apple-google",
-    ),
-    new TypeaheadField(
-      "production-office",
-      "Production office",
-      "Return only content from those production offices, e.g. 'aus', 'uk,aus'",
-      [
+    }),
+    new TypeaheadField({
+      id: "ids",
+      name: "IDs",
+      keyDescription:
+        "Return only content with those IDs, e.g. technology/2014/feb/17/flappy-bird-clones-apple-google",
+    }),
+    new TypeaheadField({
+      id: "production-office",
+      name: "Production office",
+      keyDescription:
+        "Return only content from those production offices, e.g. 'aus', 'uk,aus'",
+      resolver: [
         new TextSuggestionOption("UK", "uk", "The UK production office"),
         new TextSuggestionOption(
           "Australia",
@@ -908,29 +912,30 @@ export class CapiTypeaheadProvider {
         ),
         new TextSuggestionOption("US", "us", "The US production office"),
       ],
-    ),
-    new TypeaheadField(
-      "lang",
-      "Language",
-      "Return content that has the given ISO language code, e.g. 'en', 'fr'",
-    ),
-    new TypeaheadField(
-      "star-rating",
-      "Star rating",
-      "Return only content with a given star rating",
-      [
+    }),
+    new TypeaheadField({
+      id: "lang",
+      name: "Language",
+      keyDescription:
+        "Return content that has the given ISO language code, e.g. 'en', 'fr'",
+    }),
+    new TypeaheadField({
+      id: "star-rating",
+      name: "Star rating",
+      keyDescription: "Return only content with a given star rating",
+      resolver: [
         new TextSuggestionOption("1", "1"),
         new TextSuggestionOption("2", "2"),
         new TextSuggestionOption("3", "3"),
         new TextSuggestionOption("4", "4"),
         new TextSuggestionOption("5", "5"),
       ],
-    ),
-    new TypeaheadField(
-      "show-fields",
-      "Show fields",
-      "Determine the list of fields to return",
-      [
+    }),
+    new TypeaheadField({
+      id: "show-fields",
+      name: "Show fields",
+      keyDescription: "Determine the list of fields to return",
+      resolver: [
         new TextSuggestionOption("all", "all", "Description"),
         new TextSuggestionOption("trailText", "trailText", "Description"),
         new TextSuggestionOption("headline", "headline", "Description"),
@@ -987,7 +992,7 @@ export class CapiTypeaheadProvider {
         ),
         new TextSuggestionOption("starRating", "starRating", "Description"),
       ],
-    ),
+    }),
   ];
 
   private async getJson<T>(

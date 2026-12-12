@@ -133,7 +133,7 @@ const endpoint = params.get("endpoint");
 const initialEndpointCapi = endpoint || "https://content.guardianapis.com";
 const typeaheadHelpersCapi = new CapiTypeaheadProvider(
   initialEndpointCapi,
-  "test",
+  "jon-test",
 );
 const capiTypeahead = new Typeahead(typeaheadHelpersCapi.typeaheadFields);
 
@@ -151,12 +151,12 @@ const CqlInputCapi = createCqlInput(capiTypeahead, {
 });
 
 const guToolsTypeaheadFields: TypeaheadField[] = [
-  new TypeaheadField(
-    "team",
-    "Team",
-    "Search by team, e.g. capi",
-    toolsSuggestionOptionResolvers,
-  ),
+  new TypeaheadField({
+    id: "team",
+    name: "Team",
+    keyDescription: "Search by team, e.g. capi",
+    resolver: toolsSuggestionOptionResolvers,
+  }),
 ];
 
 const typeaheadGuTools = new Typeahead(guToolsTypeaheadFields);

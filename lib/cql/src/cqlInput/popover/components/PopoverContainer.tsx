@@ -101,5 +101,8 @@ export const PopoverContainer: FunctionComponent<
     }
   };
 
-  return <div class="Cql__TypeaheadPopover">{getPopoverContent()}</div>;
+  return <div class="Cql__TypeaheadPopover">
+    <div class="Cql__TypeaheadPopoverContentWrapper">{getPopoverContent()}</div>
+    {state?.suggestion?.description && <div class="Cql__TypeaheadPopoverContentDescription">{state?.suggestion?.description}</div>}
+  </div>;
 };

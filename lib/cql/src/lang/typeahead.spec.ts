@@ -292,7 +292,9 @@ describe("typeahead", () => {
 
   it("should suggest keys that start with the search string first", async () => {
     const typeahead = new Typeahead(
-      ["tag", "gnat", "stage"].map((id) => new TypeaheadField(id, id, id)),
+      ["tag", "gnat", "stage"].map(
+        (id) => new TypeaheadField({ id, name: id, keyDescription: id }),
+      ),
     );
 
     expect(

@@ -17,32 +17,35 @@ export const testTags = [
 
 export class TestTypeaheadHelpers {
   public typeaheadFields = [
-    new TypeaheadField(
-      "tag",
-      "Tag",
-      "Search by content tags, e.g. sport/football",
-      this.getAsyncTags,
-    ),
-    new TypeaheadField(
-      "sync",
-      "Sync",
-      "Search synchronous list of tags",
-      testTags,
-    ),
-    new TypeaheadField(
-      "section",
-      "Section",
-      "Search by content sections, e.g. section/news",
-      this.getSections,
-    ),
-    new TypeaheadField(
-      "from-date",
-      "From date",
-      "The date to search from",
-      undefined,
-      "DATE",
-    ),
-    new TypeaheadField("id", "ID", "The content ID"),
+    new TypeaheadField({
+      id: "tag",
+      name: "Tag",
+      keyDescription: "Search by content tags, e.g. sport/football",
+      resolver: this.getAsyncTags,
+    }),
+    new TypeaheadField({
+      id: "sync",
+      name: "Sync",
+      keyDescription: "Search synchronous list of tags",
+      resolver: testTags,
+    }),
+    new TypeaheadField({
+      id: "section",
+      name: "Section",
+      keyDescription: "Search by content sections, e.g. section/news",
+      resolver: this.getSections,
+    }),
+    new TypeaheadField({
+      id: "from-date",
+      name: "From date",
+      keyDescription: "The date to search from",
+      suggestionType: "DATE",
+    }),
+    new TypeaheadField({
+      id: "id",
+      name: "ID",
+      keyDescription: "The content ID",
+    }),
   ];
 
   private getAsyncTags(): Promise<TextSuggestionOption[]> {

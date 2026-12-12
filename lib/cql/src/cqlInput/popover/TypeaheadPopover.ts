@@ -134,11 +134,11 @@ export class TypeaheadPopover extends Popover {
   };
 
   public hide = () => {
-    const isAlreadyHidden = !this.isVisible;
-    super.hide();
-    if (!isAlreadyHidden) {
-      this.view.focus();
-    }
+    // const isAlreadyHidden = !this.isVisible;
+    // super.hide();
+    // if (!isAlreadyHidden) {
+    //   this.view.focus();
+    // }
   };
 
   protected show = () => {

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type BaseSuggestion = {
   readonly from: number;
   readonly to: number;
@@ -7,6 +9,8 @@ type BaseSuggestion = {
   // E.g. when we have typed '+ta' accept the key suggestion 'tag', we'll want to apply '+tag:'
   // to trigger typeahead for the value.
   readonly suffix?: string;
+  // A description for the suggestion, e.g guidance on syntax.
+  readonly description?: ReactNode;
 };
 
 export type TextSuggestion = BaseSuggestion & {

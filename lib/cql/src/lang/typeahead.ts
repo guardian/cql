@@ -44,14 +44,38 @@ const filterAndSortTextSuggestionOption = (
     });
 };
 
+export type TypeaheadFieldOptions = {
+  id: string;
+  name: string;
+  keyDescription?: string;
+  valueDescription?: string;
+  resolver?: TypeaheadResolver;
+  suggestionType?: SuggestionType;
+};
+
 export class TypeaheadField {
-  constructor(
-    public id: string,
-    public name: string,
-    public description?: string,
-    private resolver?: TypeaheadResolver,
-    public suggestionType: SuggestionType = "TEXT",
-  ) {}
+  public id: string;
+  public name: string;
+  public keyDescription?: string;
+  public valueDescription?: string;
+  public suggestionType: SuggestionType;
+  private resolver?: TypeaheadResolver;
+
+  constructor({
+    id,
+    name,
+    keyDescription,
+    valueDescription,
+    resolver,
+    suggestionType = "TEXT",
+  }: TypeaheadFieldOptions) {
+    this.id = id;
+    this.name = name;
+    this.keyDescription = keyDescription;
+    this.valueDescription = valueDescription;
+    this.resolver = resolver;
+    this.suggestionType = suggestionType;
+  }
 
   public resolveSuggestions(
     str: string,
@@ -67,7 +91,7 @@ export class TypeaheadField {
   }
 
   public toSuggestionOption(): TextSuggestionOption {
-    return new TextSuggestionOption(this.name, this.id, this.description);
+    return new TextSuggestionOption(this.name, this.id, this.keyDescription);
   }
 }
 
@@ -153,6 +177,7 @@ export class Typeahead {
         position: "chipValue",
         suggestions,
         type: maybeValueSuggestions.type,
+        description: maybeValueSuggestions.description,
         suffix: " ",
       } as TypeaheadSuggestion,
     ]);
@@ -180,8 +205,16 @@ export class Typeahead {
     str: string,
     signal?: AbortSignal,
   ):
-    | { type: "TEXT"; suggestions: Promise<TextSuggestionOption[]> }
-    | { type: "DATE"; suggestions: Promise<DateSuggestionOption[]> }
+    | {
+        type: "TEXT";
+        description?: string;
+        suggestions: Promise<TextSuggestionOption[]>;
+      }
+    | {
+        type: "DATE";
+        description?: string;
+        suggestions: Promise<DateSuggestionOption[]>;
+      }
     | undefined {
     const resolver = this.typeaheadFields.find((_) => _.id == key);
 
@@ -206,6 +239,7 @@ export class Typeahead {
     if (suggestions) {
       return {
         type: "TEXT",
+        description: resolver.valueDescription,
         suggestions,
       };
     }

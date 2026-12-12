@@ -54,6 +54,15 @@ export type CqlTheme = {
         text: string;
       };
     };
+    valueDescription: {
+      layout: {
+        padding: string;
+      };
+      color: {
+        text: string;
+        background: string;
+      }
+    };
   };
   tokens: {
     color: {
@@ -121,6 +130,15 @@ const defaultTheme: CqlTheme = {
       color: {
         background: "rgba(255,255,255,0.1)",
         text: "#eee",
+      },
+    },
+    valueDescription: {
+      layout: {
+        padding: "5px",
+      },
+      color: {
+        background: "transparent",
+        text: "#aaa",
       },
     },
   },
