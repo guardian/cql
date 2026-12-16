@@ -31,7 +31,10 @@ export type CqlConfig = {
   theme?: DeepPartial<CqlTheme>;
   lang?: Partial<ScannerSettings>;
   enableDebugEvents?: boolean;
+  displaySearchIcon?: boolean;
 };
+
+const searchIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="Cql__SearchIcon" viewBox="0 0 24 24"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" /></svg>`;
 
 export const createCqlInput = (
   typeahead: Typeahead,
@@ -59,7 +62,7 @@ export const createCqlInput = (
       const autofocus = this.getAttribute("autofocus");
 
       shadow.innerHTML = `
-        <div id="${cqlInputId}" spellcheck="false"></div>
+        <div id="${cqlInputId}" spellcheck="false">${config.displaySearchIcon ? searchIconSvg : ""}</div>
         <div id="${cqlTypeaheadId}" class="Cql__TypeaheadPopoverContainer" data-testid="${typeaheadTestId}" popover="manual"></div>
         <div id="${cqlErrorId}" class="Cql__ErrorPopover" data-testid="${errorTestId}" popover="manual"></div>
       `;
@@ -199,6 +202,11 @@ export const createCqlInput = (
         typeahead,
       } = applyPartialTheme(partialTheme);
       const template = document.createElement("template");
+      const placeholderPadding = `calc(${inputLayout.padding} + ${chipContent.layout.padding})`;
+      const inputPadding = config.displaySearchIcon
+        ? `calc(${inputLayout.padding} + 30px)`
+        : inputLayout.padding;
+
       template.innerHTML = `
         <style>
           * {
@@ -207,6 +215,9 @@ export const createCqlInput = (
 
           .Cql__ContentEditable {
             display: inline-flex;
+            width: 100%;
+            padding: ${inputLayout.padding} ${inputLayout.padding} ${inputLayout.padding} ${inputPadding};
+            border-radius: ${baseBorderRadius};
             align-items: center;
             white-space: pre-wrap;
             overflow-x: auto;
@@ -214,6 +225,34 @@ export const createCqlInput = (
             -ms-overflow-style: none;  /* Internet Explorer 10+ */
             scrollbar-width: none;  /* Firefox, Safari 18.2+, Chromium 121+ */
             color: ${baseColor.text};
+          }
+
+          ${
+            config.displaySearchIcon
+              ? `.Cql__SearchIcon {
+            position: absolute;
+            height: 100%;
+            padding: 7px 7px 7px 8px;
+            fill: ${baseColor.text};
+            opacity: 0.8;
+          }`
+              : ""
+          }
+
+          .${CLASSNAME_PLACEHOLDER} {
+            display: inline-block;
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 0;
+            padding: ${placeholderPadding} ${placeholderPadding} ${placeholderPadding} ${config.displaySearchIcon ? `calc(${inputPadding} + ${placeholderPadding} - 5px)` : placeholderPadding};
+            white-space: nowrap;
+            overflow-x: hidden;
+            text-overflow: ellipsis;
+            vertical-align: bottom;
+            pointer-events: none;
+            cursor: text;
+            color: ${placeholder.color.text};
           }
 
           .container::-webkit-scrollbar {
@@ -264,16 +303,6 @@ export const createCqlInput = (
             position: relative;
             font-size: ${baseFontSize};
             line-height: initial;
-          }
-
-          .Cql__ContentEditable {
-            width: 100%;
-            padding: ${inputLayout.padding};
-            border-radius: ${baseBorderRadius};
-          }
-
-          .Cql__ContentEditable:focus {
-            outline: none;
           }
 
           .Cql__PopoverTabs {
@@ -475,22 +504,6 @@ export const createCqlInput = (
 
           .${CLASS_VISIBLE} {
             display: block;
-          }
-
-          .${CLASSNAME_PLACEHOLDER} {
-            display: inline-block;
-            position: absolute;
-            width: 100%;
-            left: 0;
-            top: 0;
-            padding: calc(${inputLayout.padding} + ${chipContent.layout.padding});
-            white-space: nowrap;
-            overflow-x: hidden;
-            text-overflow: ellipsis;
-            vertical-align: bottom;
-            pointer-events: none;
-            cursor: text;
-            color: ${placeholder.color.text};
           }
         </style>
       `;
