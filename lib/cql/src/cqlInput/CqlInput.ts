@@ -204,8 +204,9 @@ export const createCqlInput = (
       const template = document.createElement("template");
       const placeholderPadding = `calc(${inputLayout.padding} + ${chipContent.layout.padding})`;
       const inputPadding = config.displaySearchIcon
-        ? `calc(${inputLayout.padding} + 34px)`
+        ? `calc(${inputLayout.padding} + 30px)`
         : inputLayout.padding;
+
       template.innerHTML = `
         <style>
           * {
@@ -244,7 +245,7 @@ export const createCqlInput = (
             width: 100%;
             left: 0;
             top: 0;
-            padding: ${placeholderPadding} ${placeholderPadding} ${placeholderPadding} calc(${inputPadding} + ${placeholderPadding});
+            padding: ${placeholderPadding} ${placeholderPadding} ${placeholderPadding} ${config.displaySearchIcon ? `calc(${inputPadding} + ${placeholderPadding} - 5px)` : placeholderPadding};
             white-space: nowrap;
             overflow-x: hidden;
             text-overflow: ellipsis;
