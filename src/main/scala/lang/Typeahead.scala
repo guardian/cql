@@ -58,8 +58,6 @@ object DateSuggestion {
 type TypeaheadResolver = (String => Future[List[TextSuggestionOption]]) |
   List[TextSuggestionOption]
 
-type TypeaheadType = "TEXT" | "DATE"
-
 case class TypeaheadField(
     id: String,
     name: String,

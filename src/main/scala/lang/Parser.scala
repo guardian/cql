@@ -9,7 +9,6 @@ case class ParseError(position: Int, message: String) extends Error(message)
 
 class Parser(tokens: List[Token]):
   var current: Int = 0;
-  val skipTypes = List()
 
   def parse(): Try[QueryList] =
     Try { queryList }
@@ -138,14 +137,6 @@ class Parser(tokens: List[Token]):
     }.toOption
 
     QueryOutputModifier(key, value)
-
-  private def matchTokens(tokens: TokenType*) =
-    tokens.exists(token =>
-      if (check(token)) {
-        advance()
-        true
-      } else false
-    )
 
   /** Throw a sensible parse error when a query field or output modifier is
     * found in the wrong place.

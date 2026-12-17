@@ -13,5 +13,3 @@ const teams = [
 ] as const;
 
 export type Team = (typeof teams)[number];
-
-export const Teams: Array<Team> = [...teams].sort();

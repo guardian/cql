@@ -9,28 +9,9 @@ import {
   CqlGroup,
   CqlStr,
 } from "../../lang/ast";
-import { IS_READ_ONLY } from "./schema";
 import { Selection } from "prosemirror-state";
 
 // Debugging and visualisation utilities.
-
-/**
- * Utility function to log node structure to console.
- */
-export const logNode = (doc: Node) => {
-  console.log(`Log node ${doc.type.name}:`);
-
-  doc.nodesBetween(0, doc.content.size, (node, pos) => {
-    const indent = doc.resolve(pos).depth * 4;
-    const content =
-      node.type.name === "text" ? `'${node.textContent}'` : undefined;
-    console.log(
-      `${" ".repeat(indent)} ${node.type.name} ${node.attrs[IS_READ_ONLY] ? "(readonly)" : ""} ${pos}-${pos + node.nodeSize} ${
-        content ? content : ""
-      }`,
-    );
-  });
-};
 
 export const getDebugTokenHTML = (tokens: Token[], selection: Selection, mapping: Mapping) => {
   let html = `
