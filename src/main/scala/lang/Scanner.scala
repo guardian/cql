@@ -120,15 +120,7 @@ class Scanner(program: String):
     current = current + 1
     program(previous)
 
-  def matchChar(expected: Char) =
-    if (isAtEnd || program(current) != expected) false
-    else
-      current = current + 1
-      true
-
   def peek = if (isAtEnd) '\u0000' else program(current)
-  def peekNext =
-    if (current + 1 >= program.size) '\u0000' else program.charAt(current + 1)
 
   def error(line: Int, message: String) = report(line, "", message)
 

@@ -13,5 +13,3 @@ const awsAccounts = [
 ] as const;
 
 export type AwsAccount = (typeof awsAccounts)[number];
-
-export const AwsAccounts: Array<AwsAccount> = [...awsAccounts].sort();
