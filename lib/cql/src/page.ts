@@ -148,6 +148,7 @@ const CqlInputCapi = createCqlInput(capiTypeahead, {
     },
   },
   enableDebugEvents: true,
+  displaySearchIcon: true,
 });
 
 const guToolsTypeaheadFields: TypeaheadField[] = [
